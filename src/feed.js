@@ -159,8 +159,8 @@ export class EventPlayer {
 
 export async function loadFixtureRound(fetchJson, name) {
   const [events, miners] = await Promise.all([
-    fetchJson("/fixtures/rounds/" + name + ".json"),
-    fetchJson("/fixtures/miners.json")
+    fetchJson(import.meta.env.BASE_URL + "fixtures/rounds/" + name + ".json"),
+    fetchJson(import.meta.env.BASE_URL + "fixtures/miners.json")
   ]);
   return { events, miners };
 }

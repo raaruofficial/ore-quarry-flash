@@ -29,7 +29,7 @@ const speed = $('speed');
 
 async function ensureMiners() {
   if (minersById.size) return;
-  const data = await fetchJson('/fixtures/miners.json');
+  const data = await fetchJson(import.meta.env.BASE_URL + 'fixtures/miners.json');
   const miners = Array.isArray(data) ? data : (data && data.miners) || [];
   minersById = new Map();
   for (const m of miners) minersById.set(m.id ?? m.miner ?? m.address, m);
